@@ -17,8 +17,12 @@ def create_app(config_class=None):
         config_class = get_config()
     app.config.from_object(config_class)
     
-    # Initialize CORS
-    CORS(app, origins=app.config.get('ALLOWED_ORIGINS', '*'))
+    # Initialize CORS - allow all origins for development
+    CORS(app, 
+         origins='*',
+         allow_headers=['Content-Type', 'Authorization'],
+         methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+         supports_credentials=True)
     
     # Register blueprints
     from routes.image_routes import image_bp

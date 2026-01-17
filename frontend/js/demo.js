@@ -6,7 +6,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize AIReader
     const aiReader = new AIReader({
-        apiUrl: 'http://localhost:5000/api',
+        apiUrl: 'http://127.0.0.1:5000/api',
         language: 'de',
         autoScan: false, // Manual control for demo
         debug: true,
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function() {
         formData.append('image', file);
         formData.append('language', languageSelect.value);
         
-        const response = await fetch('http://localhost:5000/api/image/describe', {
+        const response = await fetch('http://127.0.0.1:5000/api/image/describe', {
             method: 'POST',
             body: formData
         });
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', function() {
         formData.append('audio', file);
         formData.append('language', languageSelect.value);
         
-        const response = await fetch('http://localhost:5000/api/audio/transcribe', {
+        const response = await fetch('http://127.0.0.1:5000/api/audio/transcribe', {
             method: 'POST',
             body: formData
         });
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // API Docs Link
     document.getElementById('apiDocsLink')?.addEventListener('click', (e) => {
         e.preventDefault();
-        window.open('http://localhost:5000/api/', '_blank');
+        window.open('http://127.0.0.1:5000/api/', '_blank');
     });
 
     // Initialize

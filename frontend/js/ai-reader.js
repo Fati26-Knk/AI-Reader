@@ -25,7 +25,7 @@
      * Default configuration
      */
     const DEFAULT_CONFIG = {
-        apiUrl: 'http://localhost:5000/api',
+        apiUrl: 'http://127.0.0.1:5000/api',
         language: 'de',
         autoScan: true,
         scanInterval: 5000, // 5 seconds for dynamic content
